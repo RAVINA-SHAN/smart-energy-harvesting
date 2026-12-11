@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Flooring | Mall Intelligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Deep Forest Green Sidebar (#142D27) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8CE0B8" stroke-width="1.8">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="8" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            <path d="M17 13v8M13 17h8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-brand-title">SMART FLOORING</div>
+          <div class="sidebar-brand-sub">Mall Intelligence System</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-page="mall_floor" id="nav-mall_floor">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h4.5v6.75H3.75V6Zm0 7.5h6.75v6.75H6A2.25 2.25 0 0 1 3.75 18v-4.5Zm9.75-9.75H18A2.25 2.25 0 0 1 20.25 6v4.5h-6.75V3.75Zm0 9.75h6.75V18A2.25 2.25 0 0 1 18 20.25h-4.5V13.5Z" />
+          </svg>
+          <span>Mall Floor Intelligence</span>
+        </button>
+
+        <button class="nav-btn" data-page="section_crowd" id="nav-section_crowd">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+          </svg>
+          <span>Section-wise Crowd Monitoring</span>
+        </button>
+
+        <button class="nav-btn" data-page="piezo_energy" id="nav-piezo_energy">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+          </svg>
+          <span>Piezoelectric Energy Monitoring</span>
+        </button>
+
+        <button class="nav-btn" data-page="mall_emergency" id="nav-mall_emergency">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008Zm-7.5 1.125c0 1.036.84 1.875 1.875 1.875h11.25c1.035 0 1.875-.84 1.875-1.875a1.875 1.875 0 0 0-.23-.9L13.645 4.8a1.875 1.875 0 0 0-3.29 0L4.73 16.725a1.875 1.875 0 0 0-.23.9Z" />
+          </svg>
+          <span>Mall Emergency Monitoring</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Collapsible System Controls -->
+      <details class="controls-expander" id="system-controls">
+        <summary class="controls-summary">
+          <span>System Controls: Hardware Web Serial, Simulation, Capacitor &amp; CSV Export</span>
+          <span class="ctrl-note" style="margin:0;">Click to expand</span>
+        </summary>
+        <div class="controls-body">
+          <div class="ctrl-col">
+            <h4>Data Acquisition Mode</h4>
+            <div class="ctrl-row">
+              <label><input type="radio" name="data-mode" value="SIMULATION" checked /> Simulation Mode</label>
+              <label><input type="radio" name="data-mode" value="HARDWARE" /> ESP32 Hardware (Web Serial)</label>
+            </div>
+
+            <div id="sim-controls-box">
+              <div class="ctrl-field" style="margin-bottom:0.5rem;">
+                <label for="sim-scenario">Simulation Scenario</label>
+                <select id="sim-scenario">
+                  <option value="Mixed Realistic">Mixed Realistic</option>
+                  <option value="Low Traffic">Low Traffic</option>
+                  <option value="Moderate Rush">Moderate Rush</option>
+                  <option value="High Density / Surge">High Density / Surge</option>
+                </select>
+              </div>
+              <label style="font-size:0.82rem; display:flex; align-items:center; gap:0.45rem;">
+                <input type="checkbox" id="sim-running" checked /> Run Live Simulation Stream
+              </label>
+            </div>
+
+            <div id="hw-controls-box" class="hidden">
+              <div class="ctrl-row">
+                <div class="ctrl-field">
+                  <label for="serial-baud">Baud Rate</label>
+                  <select id="serial-baud">
+                    <option value="9600">9600</option>
+                    <option value="57600">57600</option>
+                    <option value="115200" selected>115200</option>
+                    <option value="230400">230400</option>
+                  </select>
+                </div>
+                <div class="ctrl-field">
+                  <label for="packet-mode">Footfall Payload</label>
+                  <select id="packet-mode">
+                    <option value="increment">Increment / Event</option>
+                    <option value="cumulative">Cumulative Counter</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ctrl-row">
+                <button class="btn btn-primary" id="btn-serial-connect" type="button">Connect ESP32 (Web Serial)</button>
+                <button class="btn" id="btn-serial-disconnect" type="button">Disconnect</button>
+              </div>
+              <p class="ctrl-note" id="serial-status-text">Disconnected — connect via Chrome/Edge over HTTPS or localhost.</p>
+            </div>
+          </div>
+
+          <div class="ctrl-col">
+            <h4>Capacitor Parameters (E = ½CV²)</h4>
+            <div class="ctrl-row">
+              <div class="ctrl-field">
+                <label for="cap-value">Capacitance (C)</label>
+                <input type="number" id="cap-value" value="4700" min="1" max="100000" step="100" />
+              </div>
+              <div class="ctrl-field" style="max-width:92px;">
+                <label for="cap-unit">Unit</label>
+                <select id="cap-unit">
+                  <option value="uF" selected>µF</option>
+                  <option value="mF">mF</option>
+                  <option value="F">F</option>
+                </select>
+              </div>
+            </div>
+            <div class="ctrl-field" style="margin-bottom:0.6rem;">
+              <label for="max-cap-v">Rated Max Capacitor (V)</label>
+              <input type="number" id="max-cap-v" value="5.5" min="1" max="50" step="0.5" />
+            </div>
+
+            <h4>Data Export &amp; Maintenance</h4>
+            <div class="ctrl-row">
+              <button class="btn btn-full" id="btn-dl-section" type="button">Download Section CSV</button>
+              <button class="btn btn-full" id="btn-dl-mall" type="button">Download Mall CSV</button>
+            </div>
+            <div class="ctrl-row">
+              <button class="btn btn-full" id="btn-clr-sim" type="button">Clear Simulated Data</button>
+              <button class="btn btn-full" id="btn-clr-all" type="button">Reset All Logs</button>
+            </div>
+          </div>
+
+          <div class="ctrl-col">
+            <h4>Sampling &amp; Alert Thresholds</h4>
+            <label style="font-size:0.82rem; display:flex; align-items:center; gap:0.45rem; margin-bottom:0.55rem;">
+              <input type="checkbox" id="auto-refresh" checked /> Auto-Refresh Live View
+            </label>
+            <div class="ctrl-field" style="margin-bottom:0.55rem;">
+              <label for="refresh-sec">Update Interval (seconds)</label>
+              <select id="refresh-sec">
+                <option value="1">1.0 s</option>
+                <option value="2" selected>2.0 s</option>
+                <option value="3">3.0 s</option>
+                <option value="5">5.0 s</option>
+              </select>
+            </div>
+            <div class="ctrl-field">
+              <label for="alert-threshold">High-Density Warning Threshold: <strong id="threshold-val">22</strong> steps/min</label>
+              <input type="range" id="alert-threshold" min="10" max="60" step="2" value="22" />
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Top BMS Header -->
+      <header class="bms-header">
+        <div>
+          <h1 class="bms-header-title" id="header-title">Mall Floor Intelligence</h1>
+          <div class="bms-header-sub" id="header-sub">Architectural digital twin, real-time zone occupancy status, and tile-level energy telemetry.</div>
+        </div>
+        <div class="bms-header-meta">
+          <span class="pill pill-sim" id="pill-conn">◈ SIMULATION MODE · MIXED REALISTIC</span>
+          <span class="pill pill-low" id="pill-crowd">CROWD: LOW</span>
+          <span class="meta-time" id="header-updated">Updated: —</span>
+        </div>
+      </header>
+
+      <div class="sim-strip" id="sim-banner">
+        <strong>Simulation Mode Active:</strong> Displaying synthetic sensor readings tagged <code>SIMULATED</code>. Open <b>System Controls</b> above to connect physical ESP32 hardware via Web Serial.
+      </div>
+
+      <!-- PAGE 1: MALL FLOOR INTELLIGENCE -->
+      <section id="page-mall_floor" class="page-view">
+        <div class="grid-5" id="mall-kpis"></div>
+
+        <div class="grid-mall-main">
+          <div>
+            <div class="chart-box">
+              <div id="chart-mall-plan"></div>
+            </div>
+            <p class="ctrl-note">Overlay legend: Emerald Green = Low Density (#26745A) · Amber = Moderate (#D99A35) · Red = High (#C64B45) · Filled Tile = Active Piezo Sensor.</p>
+          </div>
+
+          <div class="bms-card">
+            <h3 style="margin:0 0 0.55rem 0; font-size:1rem;">Zone Telemetry Inspector</h3>
+            <div class="ctrl-field" style="margin-bottom:0.55rem;">
+              <label for="zone-selector">Select Mall Zone</label>
+              <select id="zone-selector"></select>
+            </div>
+            <div id="zone-badges" style="margin-bottom:0.35rem;"></div>
+            <p class="ctrl-note" id="zone-desc"></p>
+            <div class="grid-2" id="zone-top-kpis" style="margin-bottom:0.65rem;"></div>
+            <div class="grid-3" id="zone-voltages" style="margin-bottom:0.65rem;"></div>
+            <div style="font-size:0.82rem; font-weight:600;" id="zone-tile-header">Smart Floor Tile Array</div>
+            <div class="tile-grid" id="zone-tile-grid"></div>
+            <div id="zone-sim-actions">
+              <div class="ctrl-field" style="margin-bottom:0.45rem;">
+                <label for="tile-test-select">Test Tile (Simulation Only)</label>
+                <select id="tile-test-select"></select>
+              </div>
+              <div class="ctrl-row">
+                <button class="btn btn-full" id="btn-sim-ir" type="button">Simulate IR Step (+1)</button>
+                <button class="btn btn-full" id="btn-sim-piezo" type="button">Simulate Piezo Pulse</button>
+              </div>
+            </div>
+            <p class="ctrl-note">IR footfall detection and piezoelectric voltage output are tracked independently.</p>
+          </div>
+        </div>
+
+        <div class="section-title">Zone-Wise Infrastructure Summary</div>
+        <div class="table-wrap" id="mall-summary-table"></div>
+      </section>
+
+      <!-- PAGE 2: SECTION-WISE CROWD MONITORING -->
+      <section id="page-section_crowd" class="page-view hidden">
+        <div class="grid-2" id="sec-main-cards"></div>
+        <div class="grid-chart-asym">
+          <div class="chart-box"><div id="chart-sec-bar"></div></div>
+          <div class="chart-box"><div id="chart-sec-cum"></div></div>
+        </div>
+        <div class="grid-2" style="margin-top:0.9rem;">
+          <div>
+            <div class="section-title" style="margin-top:0;">Recent Section A Activity</div>
+            <div class="table-wrap" id="sec-a-table"></div>
+          </div>
+          <div>
+            <div class="section-title" style="margin-top:0;">Recent Section B Activity</div>
+            <div class="table-wrap" id="sec-b-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: PIEZOELECTRIC ENERGY MONITORING -->
+      <section id="page-piezo_energy" class="page-view hidden">
+        <div class="grid-5" id="energy-kpis"></div>
+        <div class="bms-card" id="energy-distinction-card" style="margin-top:0.85rem; font-size:0.84rem;"></div>
+        <div class="grid-energy-top">
+          <div class="chart-box"><div id="chart-energy-voltage"></div></div>
+          <div class="chart-box"><div id="chart-energy-gauge"></div></div>
+        </div>
+        <div class="grid-2" style="margin-top:0.9rem;">
+          <div class="chart-box"><div id="chart-energy-history"></div></div>
+          <div class="chart-box"><div id="chart-energy-zone-bar"></div></div>
+        </div>
+        <div class="chart-box" style="margin-top:0.9rem;">
+          <div id="chart-energy-mall-line"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: MALL EMERGENCY MONITORING -->
+      <section id="page-mall_emergency" class="page-view hidden">
+        <div id="em-banner"></div>
+        <div class="grid-3" id="em-top-cards"></div>
+        <div class="section-title">Zone-by-Zone Crowd Status</div>
+        <div class="grid-3" id="em-zone-cards"></div>
+        <div class="grid-chart-asym">
+          <div class="chart-box"><div id="chart-em-dist"></div></div>
+          <div class="chart-box"><div id="chart-em-surge"></div></div>
+        </div>
+        <div class="section-title">Recent High-Activity Footfall Events</div>
+        <div class="table-wrap" id="em-events-table"></div>
+        <div class="disclaimer-box">
+          <strong>System Scope Disclaimer:</strong> This interface provides zone-level <b>crowd-density monitoring</b> from floor-tile and IR zone sensors to support facility situational awareness. It does <b>NOT</b> identify individuals, track individual people, or determine validated evacuation routes.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
